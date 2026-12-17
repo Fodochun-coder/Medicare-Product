@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Assistant</title>
+<style>
+* { box-sizing: border-box; font-family: sans-serif; }
+body { margin:0; background:#f4f6f8; padding-bottom:30px; }
+.header { background:#1976d2; color:white; padding:18px; text-align:center; font-size:20px; font-weight:bold; }
+.container { padding:16px; }
+.card { background:white; border-radius:12px; padding:16px; margin-bottom:14px; box-shadow:0 2px 6px #0002; }
+.btn { display:block; width:100%; padding:14px; background:#1976d2; color:white; border:none; border-radius:10px; margin:8px 0; font-size:16px; text-align:left; }
+.btn:active { background:#125aa0; }
+h2 { font-size:18px; margin-top:0; }
+.checklist div { padding:8px 0; border-bottom:1px solid #eee; }
+textarea, input { width:100%; padding:10px; border:1px solid #ddd; border-radius:8px; margin:6px 0; }
+.hidden { display:none; }
+.back { color:#1976d2; text-decoration:none; margin-bottom:10px; display:inline-block; }
+.script { background:#e8f4fd; padding:12px; border-left:4px solid #1976d2; margin:10px 0; border-radius:6px; }
+</style>
+</head>
+<body>
+
+<div class="header">📱 Sales Presentation Assistant</div>
+
+<div class="container">
+
+<!-- หน้าแรก -->
+<div id="home" class="page">
+  <div class="card">
+    <h2>👋 สวัสดีครับ</h2>
+    <p>เลือกเมนูที่ต้องการใช้งาน</p>
+  </div>
+  <button class="btn" onclick="show('flow')">🟦 FLOW นำเสนอสินค้า</button>
+  <button class="btn" onclick="show('checklist')">✅ CHECKLIST ข้อดี-ข้อเสีย</button>
+  <button class="btn" onclick="show('script')">💬 สคริปต์พูดขาย</button>
+  <button class="btn" onclick="show('note')">📝 บันทึกพบลูกค้า</button>
+  <button class="btn" onclick="show('report')">📊 รายงานทีม</button>
+</div>
+
+<!-- FLOW -->
+<div id="flow" class="page hidden">
+  <a class="back" href="#" onclick="show('home')">← กลับ</a>
+  <div class="card">
+    <h2>🟦 FLOW นำเสนอสินค้า</h2>
+    <p><b>1. เตรียมตัวก่อนพบลูกค้า</b><br>
+    • รู้ความต้องการลูกค้า<br>
+    • รู้จุดเด่น-จุดด้อยสินค้า<br>
+    • รู้ข้อมูลคู่แข่งอย่างเป็นกลาง<br>
+    • เตรียมเอกสาร</p>
+
+    <p><b>2. นำเสนอสินค้า</b><br>
+    • แนะนำตัว + วัตถุประสงค์<br>
+    • พูดปัญหาลูกค้า<br>
+    • เสนอข้อดี<br>
+    • พูดข้อจำกัดอย่างตรงไปตรงมา<br>
+    • เปรียบเทียบคู่แข่งอย่างสุภาพ</p>
+
+    <p><b>3. รับฟัง + สังเกต</b><br>
+    ✅ สนใจ &nbsp; ⚠️ ลังเล &nbsp; ❌ ปฏิเสธ</p>
+
+    <p><b>4. ตอบสนองลูกค้า</b><br>
+    • ฟังให้จบ<br>
+    • ยอมรับความกังวล<br>
+    • ตอบด้วยข้อมูลจริง</p>
+
+    <p><b>5. ปิดการขาย + ติดตาม</b><br>
+    • สรุป<br>
+    • ตกลงขั้นตอนต่อไป<br>
+    • นัดติดตาม</p>
+  </div>
+</div>
+
+<!-- CHECKLIST -->
+<div id="checklist" class="page hidden">
+  <a class="back" href="#" onclick="show('home')">← กลับ</a>
+  <div class="card checklist">
+    <h2>✅ CHECKLIST</h2>
+    <p><b>🟢 ข้อดี</b></p>
+    <div><input type="checkbox"> คุณภาพ / มาตรฐานสินค้า</div>
+    <div><input type="checkbox"> ความทนทาน</div>
+    <div><input type="checkbox"> เทคโนโลยี / ฟีเจอร์</div>
+    <div><input type="checkbox"> บริการหลังการขาย</div>
+    <div><input type="checkbox"> ราคา / ความคุ้มค่า</div>
+    <div><input type="checkbox"> เอกสารรับรองถูกต้อง</div>
+
+    <p style="margin-top:14px"><b>🟡 ข้อจำกัด</b></p>
+    <div><input type="checkbox"> ข้อจำกัดในการใช้งาน</div>
+    <div><input type="checkbox"> จุดที่ต้องระวัง</div>
+    <div><input type="checkbox"> ค่าใช้จ่ายเพิ่มเติม</div>
+    <div><input type="checkbox"> เงื่อนไขรับประกัน</div>
+    <div><input type="checkbox"> ระยะเวลาส่งมอบ</div>
+
+    <p style="margin-top:14px"><b>🔵 เปรียบเทียบคู่แข่ง</b></p>
+    <div><input type="checkbox"> ใช้ข้อมูลจริง</div>
+    <div><input type="checkbox"> เน้นตรงความต้องการลูกค้า</div>
+    <div><input type="checkbox"> ไม่พูดร้ายคู่แข่ง</div>
+  </div>
+</div>
+
+<!-- SCRIPT -->
+<div id="script" class="page hidden">
+  <a class="back" href="#" onclick="show('home')">← กลับ</a>
+  <div class="card">
+    <h2>💬 สคริปต์พูดขาย</h2>
+    <div class="script">
+      <b>เปิด:</b><br>
+      “สวัสดีครับ วันนี้ผมอยากนำเสนอสินค้าที่ช่วยแก้ปัญหาให้กับทีมงานครับ”
+    </div>
+    <div class="script">
+      <b>ข้อจำกัด:</b><br>
+      “สินค้าของเรามีข้อจำกัดตรงนี้ แต่ก็มีวิธีดูแลให้ใช้งานได้ดีที่สุดครับ”
+    </div>
+    <div class="script">
+      <b>คู่แข่ง:</b><br>
+      “ยี่ห้อ A ก็มีจุดเด่นตรงนี้ ส่วนของเราจะเหมาะกับงานแบบนี้มากกว่าครับ”
+    </div>
+    <div class="script">
+      <b>ปิด:</b><br>
+      “สรุปวันนี้ เราตกลงกันว่า... แล้วผมจะส่งเอกสารให้ครับ”
+    </div>
+  </div>
+</div>
+
+<!-- NOTE -->
+<div id="note" class="page hidden">
+  <a class="back" href="#" onclick="show('home')">← กลับ</a>
+  <div class="card">
+    <h2>📝 บันทึกพบลูกค้า</h2>
+    <input type="date">
+    <input type="text" placeholder="ชื่อลูกค้า">
+    <textarea rows="4" placeholder="สิ่งที่คุยกัน / ปัญหา"></textarea>
+    <input type="text" placeholder="วันที่ต้องติดตาม">
+    <button class="btn" onclick="alert('บันทึกแล้ว')">💾 บันทึก</button>
+  </div>
+</div>
+
+<!-- REPORT -->
+<div id="report" class="page hidden">
+  <a class="back" href="#" onclick="show('home')">← กลับ</a>
+  <div class="card">
+    <h2>📊 รายงานทีม</h2>
+    <p>📈 ยอดขายเดือนนี้</p>
+    <p>👥 ลูกค้าใหม่</p>
+    <p>✅ Checklist ที่ทำสำเร็จ</p>
+    <p>⚠️ ลูกค้าที่ต้องติดตาม</p>
+  </div>
+</div>
+
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
